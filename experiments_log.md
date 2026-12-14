@@ -21,3 +21,25 @@
 - Kaggle MAE: 161.11 (better than 165.20)
 - Notes: only about 4 BHD better, which is less than I expected.
 - my next step: rent is very skewed (13.2), so try predicting log of rent.
+
+## Experiment 3: log of rent
+- Rent skew was 13.2, so I predicted log(rent) and turned it back with exp. Skew dropped to 0.43.
+- Validation MAE: 162.1 (worse) | R2: -0.23
+- One test property has area_sqm = 13,742 (train max is 5,000). The log model predicted about 19.6 million BHD for it, so I did not submit this.
+- Lesson: area_sqm has impossible values at both ends (min 1 m2, max 13,742 m2).
+
+## Experiment 4: cap area_sqm 
+- Found 3 bed apartments and 4 bed villas listed as 1 m2, which are typos.
+- Capped area_sqm between the 1st and 99th percentile of train (35 – 650 m2). About 2 percent of rows affected, none deleted.
+- Validation MAE: 158.0 | R2: 0.58
+- Kaggle MAE: 162.11 (1 BHD worse than Exp 2, but validation was 1 BHD better, so basically no change)
+- Some predictions were negative, which is impossible for rent.
+- Capping at 650 may squash real big villas, so I will test a looser cap later.
+
+## Experiment 5: cap area + log rent
+- Tried log again now that area is capped.
+- Validation MAE: 153.8 | R2: 0.49
+- Kaggle MAE: 153.76 (best so far, was 161.11)
+- Predictions range from about 174 to 4,004, with no negatives and nothing crazy.
+- R2 went down but MAE went down too. MAE is what Kaggle scores, so I am keeping log.
+- my next step: add more columns (city/area, furnished, include_w_e).
