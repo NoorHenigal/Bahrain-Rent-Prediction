@@ -44,7 +44,7 @@
 - R2 went down but MAE went down too. MAE is what Kaggle scores, so I am keeping log.
 - my next step: add more columns (city/area, furnished, include_w_e).
 
-## Experiment 6 – add city 
+## Experiment 6: add city 
 - EDA: median apartment rent goes from about 220 (Riffa) to 745 (Reef Island), and Northern governorate alone has 31 cities, so governorate is too general
 - Added city as dummies (with log rent and capped area from expirement 5)
 - Validation MAE: 132.5 | R2: 0.56
