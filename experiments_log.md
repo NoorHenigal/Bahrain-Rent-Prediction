@@ -18,7 +18,7 @@
 - Turned both into dummies (drop_first=True)
 - Bug: test has no Chalets, so test had 17 columns vs 18 in train. Fixed with reindex(fill_value=0)
 - Validation MAE: 159.3 | R2: 0.55
-- Kaggle MAE: 161.11 (better than 165.20)
+- Kaggle MAE: 161.11 
 - Notes: only about 4 BHD better, which is less than I expected
 - my next step: rent is very skewed (13.2), so try predicting log of rent
 
@@ -39,7 +39,7 @@
 ## Experiment 5: cap area + log rent
 - Tried log again now that area is capped
 - Validation MAE: 153.8 | R2: 0.49
-- Kaggle MAE: 153.76 (best so far, was 161.11)
+- Kaggle MAE: 153.76 
 - Predictions range from about 174 to 4,004, with no negatives and nothing crazy
 - R2 went down but MAE went down too. MAE is what Kaggle scores, so I am keeping log
 - my next step: add more columns (city/area, furnished, include_w_e)
@@ -55,6 +55,14 @@
 ## Experiment 7: area instead of city 
 - area is more detailed than city (204 values vs 67)
 - Validation MAE: 125.4 | R2: 0.57
-- Kaggle MAE: 124.65 (was 130.63, best so far)
+- Kaggle MAE: 124.65 
 - Notes: more detailed location helps again
 - my next step: add furnished and include_w_e
+
+## Experiment 8: add agency
+- EDA: median rent per agency goes from about 220 (SAFE ZONE SOLUTIONS) to 1,100 (Americana Real Estate), only counting agencies with 200 and more listings
+- 25% of listings have no agency, so they became their own missing group
+- Validation MAE: 117.8 | R2: 0.60
+- Kaggle MAE: 119.11 
+- Notes: big jump from one column. Agency acts like a hint about how fancy the property is.
+-  my next step: add furnished + include_w_e and amenities
